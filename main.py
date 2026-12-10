@@ -25,7 +25,7 @@ def make_codes(tree):
 
     def visit(node, prefix):
         if node[1] is not None:
-            codes[node[1]] = prefix if prefiфx else "0"
+            codes[node[1]] = prefix if prefix else "0"
             return
         visit(node[2], prefix + "0")
         visit(node[3], prefix + "1")
@@ -131,7 +131,7 @@ while True:
     input_name = input("Enter input filename: ").strip()
     output_name = input("Enter output filename: ").strip()
     if not input_name or not output_name or input_name == output_name:
-        print("Input and output filenames must be different and non-empty.")     
+        print("Input and output filenames must be different and non-empty.")
     try:
         if mode == "encode":
             encode_file(input_name, output_name)
@@ -141,7 +141,6 @@ while True:
             print("Mode must be encode or decode.")
     except (OSError, ValueError) as error:
         print("Error:", error)
-
 
 
 
